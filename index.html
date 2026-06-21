@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyalty Points Engine - Dashboard</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.06);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-purple: #818cf8;
+            --accent-pink: #f472b6;
+            --success: #34d399;
+            --error: #f87171;
+            --warning: #fbbf24;
+            --input-bg: rgba(15, 23, 42, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(129, 140, 248, 0.3);
+        }
+
+        .logo-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #fff 40%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge-swagger {
+            background: rgba(129, 140, 248, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .badge-swagger:hover {
+            background: var(--accent-purple);
+            color: #1e1b4b;
+            box-shadow: 0 0 15px rgba(129, 140, 248, 0.4);
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.65rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.25);
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-purple) 0%, #6366f1 100%);
+            color: #fff;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            opacity: 0.95;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Rewards Grid List */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .reward-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reward-item:hover {
+            background: rgba(129, 140, 248, 0.05);
+            border-color: var(--accent-purple);
+        }
+
+        .reward-item.selected {
+            background: rgba(129, 140, 248, 0.15);
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(129, 140, 248, 0.2);
+        }
+
+        .reward-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .reward-cost {
+            font-size: 0.75rem;
+            color: var(--accent-pink);
+            font-weight: 700;
+        }
+
+        /* Lookup Balance Visual */
+        .balance-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(129, 140, 248, 0.05);
+            border: 1px dashed var(--accent-purple);
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .balance-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Ledger Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 0.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        tr:hover td {
+            background: var(--glass-hover);
+        }
+
+        /* Transaction Types Badge */
+        .type-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .type-badge.credit {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--success);
+        }
+
+        .type-badge.debit {
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--error);
+        }
+
+        .type-badge.reversal {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--warning);
+        }
+
+        .points-col {
+            font-weight: 700;
+        }
+
+        .points-col.positive {
+            color: var(--success);
+        }
+
+        .points-col.negative {
+            color: var(--error);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 2rem;
+            font-size: 0.85rem;
+        }
+
+        /* Toasts */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: #1e293b;
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            max-width: 450px;
+            animation: slideIn 0.3s ease forwards;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .toast.success {
+            border-left-color: var(--success);
+        }
+
+        .toast.error {
+            border-left-color: var(--error);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Utility helper classes */
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon">L</div>
+            <div class="logo-title">Loyalty Points Engine</div>
+        </div>
+        <a href="/docs" target="_blank" class="badge-swagger">Swagger API Docs</a>
+    </header>
+
+    <main>
+        <!-- Left Column: Operations -->
+        <div class="panel">
+            <!-- Event Ingestion Card -->
+            <div class="card">
+                <h2 class="card-title">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Ingest Transaction Event
+                </h2>
+                <form id="event-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event_id">Event ID</label>
+                            <input type="text" id="event_id" required placeholder="EVT-001">
+                        </div>
+                        <div class="form-group flex-between" style="align-items: flex-end;">
+                            <button type="button" class="btn btn-secondary" style="padding: 0.65rem 0.5rem; font-size: 0.8rem; width: 100%; margin-bottom: 0px;" onclick="generateEventId()">Gen UUID</button>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event_user_id">User ID</label>
+                            <input type="text" id="event_user_id" required placeholder="USER001" value="USER001">
+                        </div>
+                        <div class="form-group">
+                            <label for="event_type">Event Type</label>
+                            <select id="event_type" required>
+                                <option value="Deposit">Deposit (+10)</option>
+                                <option value="Purchase">Purchase (+5)</option>
+                                <option value="Referral" selected>Referral (+20)</option>
+                                <option value="Withdrawal">Withdrawal (+2)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Transaction Amount ($)</label>
+                            <input type="number" id="amount" required step="0.01" min="0" placeholder="100.00" value="100.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="timestamp">Event Timestamp</label>
+                            <input type="datetime-local" id="timestamp" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Process Event</button>
+                </form>
+            </div>
+
+            <!-- Reward Redemption Card -->
+            <div class="card">
+                <h2 class="card-title">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    Redeem Reward
+                </h2>
+                <form id="redemptions-form">
+                    <div class="form-group">
+                        <label for="redeem_user_id">User ID</label>
+                        <input type="text" id="redeem_user_id" required placeholder="USER001" value="USER001">
+                    </div>
+                    <label>Select Reward</label>
+                    <div class="rewards-grid">
+                        <div class="reward-item selected" onclick="selectReward(this, 'Coffee Coupon')">
+                            <div class="reward-title">Coffee Coupon</div>
+                            <div class="reward-cost">50 pts</div>
+                        </div>
+                        <div class="reward-item" onclick="selectReward(this, 'Movie Ticket')">
+                            <div class="reward-title">Movie Ticket</div>
+                            <div class="reward-cost">100 pts</div>
+                        </div>
+                        <div class="reward-item" onclick="selectReward(this, 'Gift Card')">
+                            <div class="reward-title">Gift Card</div>
+                            <div class="reward-cost">200 pts</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="reward_name" value="Coffee Coupon">
+                    <button type="submit" class="btn" style="background: linear-gradient(135deg, var(--accent-pink) 0%, #ec4899 100%);">Redeem Reward</button>
+                </form>
+            </div>
+
+            <!-- Reversal Card -->
+            <div class="card">
+                <h2 class="card-title" style="color: var(--warning);">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89H18v3z"></path></svg>
+                    Reverse Processed Event
+                </h2>
+                <form id="reversal-form">
+                    <div class="form-group">
+                        <label for="reverse_event_id">Event ID to Reverse</label>
+                        <input type="text" id="reverse_event_id" required placeholder="EVT-001">
+                    </div>
+                    <button type="submit" class="btn btn-danger">Reverse Event</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Column: Audit Ledger & Balance -->
+        <div class="panel">
+            <!-- User Balance & Ledger Card -->
+            <div class="card" style="flex: 1; display: flex; flex-direction: column;">
+                <h2 class="card-title">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    User Lookup & Ledger Ledger
+                </h2>
+                <div class="form-row" style="grid-template-columns: 2fr 1fr; margin-bottom: 1.5rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="lookup_user_id">User ID</label>
+                        <input type="text" id="lookup_user_id" placeholder="USER001" value="USER001">
+                    </div>
+                    <div class="form-group flex-between" style="align-items: flex-end; margin-bottom: 0;">
+                        <button type="button" class="btn" onclick="fetchUserLedgerAndBalance()">Lookup</button>
+                    </div>
+                </div>
+
+                <div class="balance-container">
+                    <span class="balance-label">Current Balance</span>
+                    <span class="balance-value" id="balance-display">0 pts</span>
+                </div>
+
+                <h3 style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 600;">Ledger Transaction Log</h3>
+                
+                <div class="table-container" style="flex: 1;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ledger ID</th>
+                                <th>Event ID</th>
+                                <th>Type</th>
+                                <th>Points</th>
+                                <th>Date/Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledger-body">
+                            <tr>
+                                <td colspan="5" class="empty-state">Enter a User ID and click Lookup to retrieve logs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // Set default values on window load
+        window.addEventListener('load', () => {
+            generateEventId();
+            // Set timestamp to local datetime-local format
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            const localISOTime = (new Date(now - offset)).toISOString().slice(0, 16);
+            document.getElementById('timestamp').value = localISOTime;
+            
+            // Initial lookup
+            fetchUserLedgerAndBalance();
+        });
+
+        function generateEventId() {
+            const id = 'EVT-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('event_id').value = id;
+        }
+
+        function selectReward(element, name) {
+            document.querySelectorAll('.reward-item').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('reward_name').value = name;
+        }
+
+        // Show feedback toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Fetch user ledger and balance
+        async function fetchUserLedgerAndBalance() {
+            const userId = document.getElementById('lookup_user_id').value.trim();
+            if (!userId) {
+                showToast("Please enter a User ID for lookup", "error");
+                return;
+            }
+
+            try {
+                // Fetch Balance
+                const balanceRes = await fetch(`/users/${userId}/balance`);
+                const balanceData = await balanceRes.json();
+                document.getElementById('balance-display').innerText = `${balanceData.balance} pts`;
+
+                // Fetch Ledger
+                const ledgerRes = await fetch(`/users/${userId}/ledger`);
+                const ledgerData = await ledgerRes.json();
+                const tbody = document.getElementById('ledger-body');
+                tbody.innerHTML = '';
+
+                if (ledgerData.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No ledger records found for ${userId}</td></tr>`;
+                    return;
+                }
+
+                ledgerData.forEach(entry => {
+                    const row = document.createElement('tr');
+                    
+                    const classMap = {
+                        'Credit': 'credit',
+                        'Debit': 'debit',
+                        'Reversal': 'reversal'
+                    };
+                    const typeClass = classMap[entry.transaction_type] || '';
+                    
+                    const signClass = entry.points >= 0 ? 'positive' : 'negative';
+                    const sign = entry.points >= 0 ? '+' : '';
+
+                    const formattedDate = new Date(entry.created_at).toLocaleString();
+
+                    row.innerHTML = `
+                        <td>#${entry.ledger_id}</td>
+                        <td><code>${entry.event_id || 'N/A'}</code></td>
+                        <td><span class="type-badge ${typeClass}">${entry.transaction_type}</span></td>
+                        <td class="points-col ${signClass}">${sign}${entry.points}</td>
+                        <td>${formattedDate}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+                console.error(err);
+                showToast("Failed to fetch balance or ledger from server", "error");
+            }
+        }
+
+        // Event Processing form submit
+        document.getElementById('event-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const eventId = document.getElementById('event_id').value.trim();
+            const userId = document.getElementById('event_user_id').value.trim();
+            const eventType = document.getElementById('event_type').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const localTimestamp = document.getElementById('timestamp').value;
+            
+            // Format ISO 8601 string
+            const timestamp = new Date(localTimestamp).toISOString();
+
+            try {
+                const response = await fetch('/events', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-API-Key': 'connectify-secret-key-123'
+                    },
+                    body: JSON.stringify({
+                        event_id: eventId,
+                        user_id: userId,
+                        event_type: eventType,
+                        amount: amount,
+                        timestamp: timestamp
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast(`Successfully processed event ${eventId}! Awarded ${data.points_awarded} pts.`, "success");
+                    generateEventId();
+                    
+                    // Sync the lookup field and reload
+                    document.getElementById('lookup_user_id').value = userId;
+                    fetchUserLedgerAndBalance();
+                } else {
+                    showToast(`Error: ${data.message || 'Something went wrong'}`, "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Network error trying to process event", "error");
+            }
+        });
+
+        // Reward Redemption form submit
+        document.getElementById('redemptions-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = document.getElementById('redeem_user_id').value.trim();
+            const rewardName = document.getElementById('reward_name').value;
+
+            try {
+                const response = await fetch('/redeem', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-API-Key': 'connectify-secret-key-123'
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        reward_name: rewardName
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast(`Redeemed ${rewardName}! Deducted ${data.points_redeemed} pts.`, "success");
+                    
+                    // Sync the lookup field and reload
+                    document.getElementById('lookup_user_id').value = userId;
+                    fetchUserLedgerAndBalance();
+                } else {
+                    showToast(`Error: ${data.message || 'Something went wrong'}`, "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Network error trying to redeem reward", "error");
+            }
+        });
+
+        // Event Reversal form submit
+        document.getElementById('reversal-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const eventId = document.getElementById('reverse_event_id').value.trim();
+
+            try {
+                const response = await fetch(`/reverse/${eventId}`, {
+                    method: 'POST',
+                    headers: {
+                        'X-API-Key': 'connectify-secret-key-123'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast(`Reversed event ${eventId} successfully! Deducted ${data.points_reversed} pts.`, "success");
+                    document.getElementById('reverse_event_id').value = '';
+                    
+                    // Fetch ledger again to show the reversal
+                    fetchUserLedgerAndBalance();
+                } else {
+                    showToast(`Error: ${data.message || 'Something went wrong'}`, "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Network error trying to reverse event", "error");
+            }
+        });
+    </script>
+</body>
+</html>

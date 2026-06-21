@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connectify | Loyalty Points Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#3e2b00",
+                    "surface-container-lowest": "#0d0e14",
+                    "error-container": "#93000a",
+                    "primary": "#bdc2ff",
+                    "inverse-surface": "#e4e1eb",
+                    "surface-container-low": "#1b1b22",
+                    "surface-tint": "#bdc2ff",
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#3d0026",
+                    "tertiary-container": "#c08d00",
+                    "on-secondary-fixed-variant": "#85145a",
+                    "on-background": "#e4e1eb",
+                    "on-surface": "#e4e1eb",
+                    "on-tertiary-fixed-variant": "#5d4200",
+                    "primary-fixed": "#e0e0ff",
+                    "inverse-on-surface": "#303037",
+                    "inverse-primary": "#4953bc",
+                    "tertiary-fixed": "#ffdea3",
+                    "on-surface-variant": "#c6c5d5",
+                    "on-primary-fixed": "#000767",
+                    "on-tertiary": "#402d00",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "tertiary": "#f7bd3e",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "surface": "#121319",
+                    "on-primary-fixed-variant": "#2f3aa3",
+                    "surface-variant": "#34343b",
+                    "on-primary": "#131e8c",
+                    "error": "#ffb4ab",
+                    "secondary-fixed": "#ffd8e7",
+                    "outline": "#908f9e",
+                    "on-secondary": "#620040",
+                    "surface-dim": "#121319",
+                    "primary-container": "#818cf8",
+                    "tertiary-fixed-dim": "#f7bd3e",
+                    "secondary": "#ffafd3",
+                    "surface-container-high": "#292930",
+                    "surface-bright": "#393840",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#261900",
+                    "surface-container": "#1f1f26",
+                    "background": "#121319",
+                    "secondary-container": "#85145a",
+                    "on-primary-container": "#101b8a",
+                    "on-secondary-container": "#ff93c8",
+                    "outline-variant": "#454653",
+                    "surface-container-highest": "#34343b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1280px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xs": "8px",
+                    "lg": "40px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "body-base": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "ledger-id": ["JetBrains Mono"],
+                    "display-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "ledger-id": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top right, #1a1c2e 0%, #121319 100%);
+            min-height: 100vh;
+        }
+
+        .surface_glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .surface_border {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 0 15px rgba(129, 140, 248, 0.4);
+            transform: scale(1.02);
+        }
+
+        .ledger-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-background selection:bg-primary/30">
+<!-- Global Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-md border-b border-white/10 shadow-2xl">
+<div class="max-w-container-max mx-auto px-lg py-sm flex justify-between items-center">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md font-black text-primary tracking-tighter">Connectify</span>
+<nav class="hidden md:flex gap-md ml-xl">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-caps text-label-caps" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="#">Explorer</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="bg-primary/10 border border-primary/20 px-sm py-xs rounded-lg flex items-center gap-xs cursor-pointer hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-[18px]">code</span>
+<span class="font-ledger-id text-ledger-id text-primary">API Docs</span>
+</div>
+<div class="flex gap-sm items-center text-on-surface-variant">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-all">notifications</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-all">settings</span>
+<div class="w-8 h-8 rounded-full border border-white/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female software architect in a high-tech dark mode workspace. She is wearing a modern black turtleneck, with soft violet and cyan ambient lighting reflecting on her face. The style is sleek, cinematic, and corporate, matching the technical premium brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAdzGLPVyA-zU7KK-6pANsZxWu8Qa3L3JKVxmy0UZBWzG2iocoME6khMDkjD8c26rfjUoY_OuM6R4Zxn3GMNKlRTQxWA1H-aLBCKQkI5CJa4VOyS3dbS-BchPYx3nKcVhIuadIJn9vrTGvmTErmurPmtl9N29E9kYvkIWb-Kvg9rZNaPnBIVYodX9x0M9Goa6Mx9l3iWeAS8JlHY93Y9Ec6vhidQHtUkr-mJHXYE10Z7Lr6T5Ebh7D6KiLqTWCRi0Uf5RMyhJyiug"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Sidebar Integration (Desktop) -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-surface-container-lowest/30 backdrop-blur-xl border-r border-white/5 flex-col py-md z-40">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface">Engine v2.4</h3>
+<p class="font-ledger-id text-[10px] text-on-surface-variant">Live Ops</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-xs">
+<a class="bg-primary/10 text-primary border-r-4 border-primary px-md py-sm flex items-center gap-md transition-transform translate-x-1" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-caps text-label-caps">Ledger</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-md py-sm flex items-center gap-md transition-all" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-md py-sm flex items-center gap-md transition-all" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span class="font-label-caps text-label-caps">Redemption</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-md py-sm flex items-center gap-md transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-label-caps">Analytics</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-md py-sm flex items-center gap-md transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">Audit</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-xl px-md md:px-lg min-h-screen">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-gutter items-start">
+<!-- Left Column: Operations Suite -->
+<section class="space-y-gutter">
+<!-- Event Ingestion Card -->
+<div class="surface_glass rounded-xl overflow-hidden shadow-xl">
+<div class="px-md py-sm border-b surface_border flex justify-between items-center bg-white/5">
+<h2 class="font-headline-md text-body-base font-bold text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">input</span>
+                                Event Ingestion
+                            </h2>
+<button class="bg-primary hover:bg-primary-fixed text-on-primary px-sm py-1.5 rounded-lg text-label-caps font-label-caps transition-all glow-hover flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                                Generate UUID
+                            </button>
+</div>
+<div class="p-md space-y-md">
+<div class="grid grid-cols-2 gap-sm">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">User ID</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-sm py-2 font-ledger-id text-ledger-id text-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" type="text" value="USR_782349021"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Amount (PTS)</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-sm py-2 font-ledger-id text-ledger-id text-on-surface focus:ring-1 focus:ring-primary focus:outline-none transition-all" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Timestamp</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-sm py-2 font-ledger-id text-ledger-id text-on-surface focus:ring-1 focus:ring-primary focus:outline-none transition-all" type="datetime-local"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Event Type</label>
+<select class="w-full bg-surface-container-high border border-white/10 rounded-lg px-sm py-2 font-ledger-id text-ledger-id text-on-surface focus:ring-1 focus:ring-primary focus:outline-none transition-all appearance-none">
+<option>Deposit</option>
+<option>Purchase</option>
+<option>Referral</option>
+<option>Withdrawal</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-3 rounded-lg hover:scale-[1.01] active:scale-[0.98] transition-all flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined">send</span>
+                                SUBMIT TRANSACTION
+                            </button>
+</div>
+</div>
+<!-- Reward Redemption Card -->
+<div class="surface_glass rounded-xl overflow-hidden shadow-xl">
+<div class="px-md py-sm border-b surface_border bg-white/5">
+<h2 class="font-headline-md text-body-base font-bold text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">redeem</span>
+                                Reward Catalog
+                            </h2>
+</div>
+<div class="p-md">
+<div class="grid grid-cols-3 gap-sm">
+<div class="group surface_glass rounded-lg p-sm border border-white/5 hover:border-primary/50 transition-all cursor-pointer text-center space-y-sm">
+<div class="w-10 h-10 mx-auto rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">coffee</span>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">Coffee Coupon</p>
+<p class="font-ledger-id text-ledger-id text-primary">50 PTS</p>
+</div>
+</div>
+<div class="group surface_glass rounded-lg p-sm border border-white/5 hover:border-primary/50 transition-all cursor-pointer text-center space-y-sm">
+<div class="w-10 h-10 mx-auto rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">movie</span>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">Movie Ticket</p>
+<p class="font-ledger-id text-ledger-id text-primary">100 PTS</p>
+</div>
+</div>
+<div class="group surface_glass rounded-lg p-sm border border-white/5 hover:border-primary/50 transition-all cursor-pointer text-center space-y-sm">
+<div class="w-10 h-10 mx-auto rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">card_giftcard</span>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">Gift Card</p>
+<p class="font-ledger-id text-ledger-id text-primary">200 PTS</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Reversal Console -->
+<div class="surface_glass rounded-xl overflow-hidden shadow-xl">
+<div class="p-md">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-sm">REVERSAL CONSOLE</h2>
+<div class="flex gap-sm">
+<input class="flex-1 bg-white/5 border border-white/10 rounded-lg px-sm py-2 font-ledger-id text-ledger-id text-on-surface-variant focus:ring-1 focus:ring-error focus:outline-none transition-all" placeholder="TXN_ID_892..." type="text"/>
+<button class="bg-error-container hover:bg-error text-white px-md py-2 rounded-lg font-label-caps text-label-caps transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                                    REVERSE
+                                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Audit Board -->
+<section class="space-y-gutter lg:sticky lg:top-24">
+<!-- User Balance Panel -->
+<div class="surface_glass rounded-xl p-xl shadow-2xl relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-40 h-40 bg-primary/10 rounded-full blur-3xl transition-transform group-hover:scale-150"></div>
+<div class="relative z-10 flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase mb-sm">Current Active Balance</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-primary text-[64px] font-black drop-shadow-[0_0_20px_rgba(189,194,255,0.4)]">24,850.00</span>
+<span class="font-ledger-id text-headline-md text-primary/60">PTS</span>
+</div>
+<div class="mt-md px-md py-xs bg-white/5 border border-white/10 rounded-full">
+<span class="font-ledger-id text-ledger-id text-on-surface-variant">Last updated: <span class="text-on-surface">2 mins ago</span></span>
+</div>
+</div>
+</div>
+<!-- Ledger Transaction Log -->
+<div class="surface_glass rounded-xl shadow-xl flex flex-col h-[600px]">
+<div class="px-md py-sm border-b surface_border flex justify-between items-center bg-white/5">
+<h2 class="font-headline-md text-body-base font-bold text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">history_edu</span>
+                                Immutable Ledger History
+                            </h2>
+<span class="bg-surface-container-high text-on-surface-variant px-sm py-1 rounded-full text-[10px] font-ledger-id border border-white/5">LIVE FEED</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-low z-20 shadow-sm">
+<tr class="text-on-surface-variant font-label-caps text-[10px] uppercase border-b border-white/5">
+<th class="px-md py-sm">Timestamp</th>
+<th class="px-md py-sm">Event</th>
+<th class="px-md py-sm">User</th>
+<th class="px-md py-sm text-right">Points</th>
+<th class="px-md py-sm text-center">Status</th>
+</tr>
+</thead>
+<tbody class="font-ledger-id text-ledger-id divide-y divide-white/[0.04]">
+<tr class="ledger-row transition-colors">
+<td class="px-md py-md text-on-surface-variant">14:23:45</td>
+<td class="px-md py-md text-on-surface">PURCHASE</td>
+<td class="px-md py-md text-primary">#USR_902</td>
+<td class="px-md py-md text-right text-on-surface">+450.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                                                CREDIT
+                                            </span>
+</td>
+</tr>
+<tr class="ledger-row transition-colors">
+<td class="px-md py-md text-on-surface-variant">14:15:22</td>
+<td class="px-md py-md text-on-surface">REDEMPTION</td>
+<td class="px-md py-md text-primary">#USR_112</td>
+<td class="px-md py-md text-right text-secondary">-100.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-secondary/10 text-secondary border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>
+                                                DEBIT
+                                            </span>
+</td>
+</tr>
+<tr class="ledger-row transition-colors">
+<td class="px-md py-md text-on-surface-variant">13:58:09</td>
+<td class="px-md py-md text-on-surface">REVERSAL</td>
+<td class="px-md py-md text-primary">#USR_782</td>
+<td class="px-md py-md text-right text-error">-2,400.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-error/10 text-error border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                                REVERSAL
+                                            </span>
+</td>
+</tr>
+<tr class="ledger-row transition-colors">
+<td class="px-md py-md text-on-surface-variant">13:42:11</td>
+<td class="px-md py-md text-on-surface">DEPOSIT</td>
+<td class="px-md py-md text-primary">#USR_445</td>
+<td class="px-md py-md text-right text-on-surface">+1,200.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                                                CREDIT
+                                            </span>
+</td>
+</tr>
+<tr class="ledger-row transition-colors">
+<td class="px-md py-md text-on-surface-variant">13:20:55</td>
+<td class="px-md py-md text-on-surface">REFERRAL</td>
+<td class="px-md py-md text-primary">#USR_098</td>
+<td class="px-md py-md text-right text-on-surface">+50.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                                                CREDIT
+                                            </span>
+</td>
+</tr>
+<!-- Additional mock rows for scrollability -->
+<tr class="ledger-row transition-colors opacity-60">
+<td class="px-md py-md text-on-surface-variant">12:55:00</td>
+<td class="px-md py-md text-on-surface">PURCHASE</td>
+<td class="px-md py-md text-primary">#USR_882</td>
+<td class="px-md py-md text-right text-on-surface">+15.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary">CREDIT</span>
+</td>
+</tr>
+<tr class="ledger-row transition-colors opacity-40">
+<td class="px-md py-md text-on-surface-variant">12:40:12</td>
+<td class="px-md py-md text-on-surface">PURCHASE</td>
+<td class="px-md py-md text-primary">#USR_771</td>
+<td class="px-md py-md text-right text-on-surface">+95.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary">CREDIT</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+        // Subtle interaction: Dynamic Balance Tick
+        let balance = 24850.00;
+        const balanceDisplay = document.querySelector('.drop-shadow-\\[0_0_20px_rgba\\(189\\,194\\,255\\,0\\.4\\)\\]');
+        
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                const change = (Math.random() * 10 - 5).toFixed(2);
+                balance = parseFloat(balance) + parseFloat(change);
+                balanceDisplay.textContent = balance.toLocaleString('en-US', { minimumFractionDigits: 2 });
+                balanceDisplay.classList.add('scale-105', 'text-white');
+                setTimeout(() => {
+                    balanceDisplay.classList.remove('scale-105', 'text-white');
+                }, 200);
+            }
+        }, 5000);
+
+        // Micro-interaction: Hover effects on table rows
+        document.querySelectorAll('.ledger-row').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.querySelector('.material-symbols-outlined')?.classList.add('animate-bounce');
+            });
+            row.addEventListener('mouseleave', () => {
+                row.querySelector('.material-symbols-outlined')?.classList.remove('animate-bounce');
+            });
+        });
+    </script>
+</body></html>
